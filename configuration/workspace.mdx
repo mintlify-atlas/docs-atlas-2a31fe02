@@ -31,16 +31,24 @@ The `wannacut_settings.json` file has the following shape:
 | `gpu` | `string \| null` | Name of the selected GPU device. `null` means auto-select |
 | `shortcuts` | `string` | Reserved for future custom shortcut bindings |
 
-## Project Directory Structure
+## Directory Structure
 
-Each project lives in its own subdirectory under the workspace root. WannaCut creates and manages this structure automatically when you create or open a project.
+WannaCut uses two separate top-level directories that serve different purposes:
+
+- **Settings folder** (`wannacut_settings_folder`) — stores application-level data: `wannacut_settings.json`, the `fonts/` directory, and other global app files. This path is stored in `localStorage` and displayed as **Settings Folder** in Settings → System.
+- **Workspace root** (`workspace` key in `wannacut_settings.json`) — stores your projects. Each project lives in its own subdirectory here.
+
+WannaCut creates and manages both structures automatically.
 
 ```
-<workspace>/
+<settings_folder>/
 ├── wannacut_settings.json       ← global app settings
 ├── fonts/
 │   ├── MyFont.ttf
 │   └── AnotherFont.otf
+└── (other WannaCut app data)
+
+<workspace>/
 └── <ProjectName>/
     ├── videos/                  ← imported asset files (copied on import)
     ├── extracted_audios/        ← auto-extracted audio tracks from video clips
@@ -57,14 +65,18 @@ Each project lives in its own subdirectory under the workspace root. WannaCut cr
 
 ## Fonts Directory
 
-WannaCut scans the `<workspace>/fonts/` directory at startup and whenever you click **Reload Fonts** in the Text panel. Any `.ttf` or `.otf` file placed in this directory becomes immediately available in the **Text** tab font picker.
+WannaCut scans the `<settings_folder>/fonts/` directory at startup and whenever you click **Reload Fonts** in the Text panel. Any `.ttf` or `.otf` file placed in this directory becomes immediately available in the **Text** tab font picker.
+
+<Note>
+  The `fonts/` directory lives inside the **settings folder** (shown in Settings → System as **Settings Folder**), not inside the workspace root. These are two separate directories: the workspace holds your project files, while the settings folder holds application-level data such as fonts and `wannacut_settings.json`.
+</Note>
 
 <Steps>
-  <Step title="Locate your workspace fonts folder">
-    Open Settings → System and note the **Workspace Root** path. Navigate to that directory and open (or create) the `fonts/` subdirectory.
+  <Step title="Locate your settings fonts folder">
+    Open Settings → System and note the **Settings Folder** path. Navigate to that directory and open (or create) the `fonts/` subdirectory.
   </Step>
   <Step title="Copy font files">
-    Place your `.ttf` or `.otf` font files directly into `<workspace>/fonts/`. Nested subdirectories are not scanned — keep all fonts at the top level of the `fonts/` folder.
+    Place your `.ttf` or `.otf` font files directly into `<settings_folder>/fonts/`. Nested subdirectories are not scanned — keep all fonts at the top level of the `fonts/` folder.
   </Step>
   <Step title="Reload fonts in WannaCut">
     Switch to the **Text** tab in the left panel and click **Reload Fonts**. Your new fonts will appear in the font dropdown immediately.

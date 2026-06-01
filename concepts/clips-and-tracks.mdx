@@ -83,7 +83,7 @@ interface Clip {
 </ParamField>
 
 <ParamField path="maxduration" type="number">
-  The maximum number of seconds this clip can be extended to at its current `beginmoment`. Computed as `asset.duration - beginmoment`. When you drag the right edge of a clip to extend it, the editor uses `maxduration` as the hard ceiling — you cannot reveal footage that does not exist in the source file. Images have an effective `maxduration` of `Infinity` since they are static.
+  The full duration of the source asset in seconds, as returned by the `get_duration` Tauri command at clip-creation time. This is the hard ceiling for right-edge expansion: no matter where `beginmoment` is set, WannaCut will not let you pull the right edge beyond the total length of the source file. Images have an effective `maxduration` of `Infinity` since they are static.
 </ParamField>
 
 <ParamField path="blendmode" type="'normal' | 'overlay' | 'screen' | 'multiply' | 'lineardodge' | null">

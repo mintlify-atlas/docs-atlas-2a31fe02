@@ -1,7 +1,7 @@
 ---
 title: "WannaCut Architecture: Tauri, React, and the Render Pipeline"
 sidebarTitle: "Architecture"
-description: "Deep dive into WannaCut's two-process architecture: the Tauri Rust backend for file I/O and FFmpeg, and the React/Three.js frontend for editing and rendering."
+description: "Deep dive into WannaCut's two-process architecture: Tauri Rust backend for file I/O and FFmpeg, and the React/Three.js frontend for GPU rendering."
 ---
 
 WannaCut is a desktop video editor built on a two-process architecture powered by [Tauri](https://tauri.app). A Rust backend process handles all heavy, privileged work — file I/O, FFmpeg subprocess management, HTTP asset streaming, and cloud font fetching — while a React 19 TypeScript SPA running inside Tauri's WebView handles the entire editing UI, timeline logic, and GPU-accelerated rendering via Three.js. The two processes communicate exclusively through Tauri's `invoke()` IPC bridge, with no shared memory.

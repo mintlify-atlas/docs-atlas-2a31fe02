@@ -14,7 +14,7 @@ Text clips in WannaCut behave like any other clip on the timeline — they live 
   </Step>
   <Step title="Browse available fonts">
     The font browser shows two sections:
-    - **Local fonts** (already installed in your workspace's `fonts/` folder) — displayed with the font rendered in its own typeface so you can preview the style at a glance.
+    - **Local fonts** (already installed in your settings folder's `fonts/` subfolder) — displayed with the font rendered in its own typeface so you can preview the style at a glance.
     - **Cloud fonts** (available to download) — shown with a dashed border and a **Download** button. Free fonts are available to all users; premium fonts are marked with a ◆ badge.
   </Step>
   <Step title="Drag a font onto the timeline">
@@ -37,7 +37,7 @@ Cloud fonts that are not yet installed appear with a dashed border. Only **free-
 
 ### Local Fonts
 
-Fonts stored in `<workspace>/fonts/` are scanned at startup and whenever you click **Reload Fonts**. Any `.ttf`, `.otf`, or compatible font file placed in that folder will appear in the local section of the Text tab immediately after reloading.
+Fonts stored in `<settingsFolder>/fonts/` (the settings folder is configured in **Settings → Workspace** and stored as `wannacut_settings_folder` in localStorage) are scanned at startup and whenever you click **Reload Fonts**. Any `.ttf`, `.otf`, or compatible font file placed in that folder will appear in the local section of the Text tab immediately after reloading.
 
 #### Downloading a Cloud Font
 
@@ -46,7 +46,7 @@ Fonts stored in `<workspace>/fonts/` are scanned at startup and whenever you cli
     Scroll the font browser to locate the cloud font you want. It has a dashed border and a ↓ **Download** icon.
   </Step>
   <Step title="Click the Download button">
-    WannaCut calls the `download_font_file` Tauri command, which fetches the file from `https://wannacut.app/assets/fonts/<name>.ttf` and saves it to `<workspace>/fonts/<name>.ttf`. A progress bar appears at the bottom of the font card during the download.
+    WannaCut calls the `download_font_file` Tauri command, which fetches the file from `https://wannacut.app/assets/fonts/<name>.ttf` and saves it to `<settingsFolder>/fonts/<name>.ttf` (where `settingsFolder` is stored in `localStorage` as `wannacut_settings_folder`). A progress bar appears at the bottom of the font card during the download.
   </Step>
   <Step title="Font is installed and ready">
     Once the download completes (progress bar reaches 100%), WannaCut calls `loadSystemFonts` to rescan the fonts folder. The font moves from the cloud section to the local section and becomes draggable onto the timeline.
@@ -54,7 +54,7 @@ Fonts stored in `<workspace>/fonts/` are scanned at startup and whenever you cli
 </Steps>
 
 <Note>
-  Fonts are loaded from the `fonts/` folder at startup. If you manually copy a font file into that folder while WannaCut is already running, click **Reload Fonts** in the Text tab toolbar to make it available without restarting.
+  Fonts are loaded from the `fonts/` subfolder inside your settings folder (`<settingsFolder>/fonts/`) at startup. If you manually copy a font file into that folder while WannaCut is already running, click **Reload Fonts** in the Text tab toolbar to make it available without restarting.
 </Note>
 
 ## Text Clip Properties

@@ -1,5 +1,5 @@
 ---
-title: "Importing Media into WannaCut Projects"
+title: "How to Import Video, Audio, and Images into WannaCut"
 sidebarTitle: "Importing Media"
 description: "Learn all the ways to bring video, audio, and image files into WannaCut: file import, drag & drop from OS, YouTube download, and web media links."
 ---
@@ -37,7 +37,7 @@ The **YouTube Download** button — styled in red and located in the top header 
 
 Under the hood, WannaCut invokes the bundled Tauri command `download_youtube_video`, which uses **yt-dlp** (a bundled dependency, no separate installation required) to fetch and convert the video. The downloaded file is saved directly into the project's `videos/` folder and appears in the Media Library panel as soon as the download completes.
 
-```
+```text
 Tauri command: download_youtube_video
 Args: { projectPath, settingsFolder, url }
 ```
@@ -48,7 +48,7 @@ The yt-dlp download requires a JavaScript runtime to be configured in WannaCut's
 
 ## Method 4: Web Media Linker
 
-The Web Media Linker provides a quick network integration for streaming or fetching public video links directly into the active project. Rather than downloading a local copy, you supply a URL to a publicly accessible media file and WannaCut registers it as a network-backed asset in your current project. This is useful for referencing stock footage or B-roll hosted on a web server without filling up local disk space.
+The Web Media Linker provides quick network integration to stream or fetch public video links directly into the active project. Exact behavior may vary depending on your WannaCut build, but the feature is intended for referencing publicly accessible media from a network source rather than a local file.
 
 ---
 

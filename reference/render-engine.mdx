@@ -1,7 +1,7 @@
 ---
 title: "WannaCut Render Engine: Three.js Preview and Export Pipeline"
 sidebarTitle: "Render Engine"
-description: "Technical reference for WannaCut's Three.js-based render engine covering preview rendering, the export pipeline, audio mixing, and the renderBridge interface."
+description: "Technical reference for WannaCut's Three.js render engine: preview loop, three-phase export pipeline, audio mixing, and the renderBridge interface."
 ---
 
 WannaCut uses a unified Three.js WebGL render engine that powers both the real-time 10 FPS preview player and the final video export. There is no separate "offline renderer" — the same `drawFrame` function handles both paths. During export, an offscreen `WebGLRenderer` with a `WebGLRenderTarget` renders each frame at full project resolution, and the result is piped to Rust's FFmpeg assembler. This page documents the `renderBridge` interface, the preview loop, the three-phase export pipeline, the pixel-space coordinate system, and the speed ramp math.
@@ -41,7 +41,7 @@ export interface RenderEngineContext {
 | `currentProjectPath` | Absolute path to the project directory. Used to resolve asset paths. |
 | `sceneRef` | The shared Three.js `Scene`. The render function adds/removes `THREE.Group` objects here. |
 | `rendererRef` | The active `WebGLRenderer`. During preview this is the canvas renderer; during export it is the offscreen renderer. |
-| `cameraRef` | The `PerspectiveCamera` set up in pixel-space coordinates. |
+| `cameraRef` | The camera ref for the active renderer. **Note:** The interface type is declared as `THREE.OrthographicCamera | null`, but `App.tsx` actually instantiates a `THREE.PerspectiveCamera` (fov=45) in pixel-space coordinates. The interface type definition is inaccurate relative to runtime usage. |
 | `topClips` | Clips currently visible at `time`, sorted by track render order (frontmost first). Updated at 10 FPS by `updatePreview()`. |
 | `groupsRef` | Map from clip ID → `THREE.Group`. Allows the render function to update or remove scene objects by clip ID. |
 | `getInterpolatedValueWithFades` | Keyframe interpolation function that evaluates opacity, volume, zoom, position, rotation3d, or speed at a given time for a given clip, including fade-in/out. |
