@@ -1,0 +1,70 @@
+---
+title: "WannaCut: Professional Open-Source Video Editor"
+sidebarTitle: "Introduction"
+description: "WannaCut is a free, open-core desktop video editor for Linux and Windows. Learn what makes it a compelling CapCut alternative built on Tauri and React."
+---
+
+WannaCut is a free, open-core desktop video editor built for modern creators who want professional-grade tools without the price tag or the bloat. Powered by a **Tauri 2 / Rust** backend and a **React 19 / TypeScript** frontend, it delivers a snappy, lightweight experience on both Linux and Windows. Under the hood, a **Three.js (WebGL)** render engine drives the real-time canvas preview, while a bundled **FFmpeg** binary handles all media processing and export — no external dependencies required. Whether you are a content creator, a social media manager, or a hobbyist filmmaker, WannaCut gives you a timeline-first editing experience that feels right at home alongside paid tools like CapCut or DaVinci Resolve.
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="Multi-Track Timeline" icon="layer-group" href="/quickstart">
+    A resizable, vertically scrollable timeline with dynamic track management, magnetic snapping, and box-selection for working with dozens of clips at once.
+  </Card>
+  <Card title="Keyframe Animation" icon="diamond" href="/guides/keyframes">
+    Animate Volume, Opacity, Speed, Position, Zoom, and 3D Rotation per clip. Non-speed keyframes automatically sync with speed ramp time distortion.
+  </Card>
+  <Card title="Effects & Transitions" icon="sparkles" href="/guides/effects-and-transitions">
+    Drag-and-drop video effects (Glitch RGB, Camera Shake, Blur) and audio effects (Microphone, Alien) directly onto clips. Fade-in and fade-out handles are built into every clip edge.
+  </Card>
+  <Card title="YouTube Downloader" icon="youtube" href="/guides/importing-media">
+    Paste any public video URL into the built-in downloader to fetch media straight into your active project — no third-party tool needed.
+  </Card>
+  <Card title="Smart Export Engine" icon="file-export" href="/guides/exporting">
+    Native FFmpeg rendering pipeline with a real-time progress bar, three-phase render feedback, and one-click export to MP4.
+  </Card>
+  <Card title="100-Step Undo History" icon="clock-rotate-left" href="/quickstart">
+    A robust undo/redo stack protects up to 100 steps of your creative process. Automatic backup history logs let you restore any previous project state.
+  </Card>
+  <Card title="Audio Waveforms" icon="waveform-lines" href="/guides/trimming-and-splitting">
+    Visual audio waveforms are rendered directly on audio clips in the timeline so you can sync cuts to beats by eye.
+  </Card>
+  <Card title="Text & Fonts" icon="font" href="/guides/text-and-fonts">
+    Add animated text clips with custom fonts loaded from your settings folder. Style size, colour, background, and a glow/shine effect per clip.
+  </Card>
+</CardGroup>
+
+## Technology Stack
+
+WannaCut is built on a deliberately lean, modern stack chosen for performance and cross-platform portability.
+
+| Layer | Technology | Role |
+|---|---|---|
+| Desktop shell | **Tauri 2** (Rust) | Native window, file system, FFmpeg IPC, GPU detection |
+| UI framework | **React 19 + TypeScript** | Component tree, state management, timeline rendering |
+| Canvas renderer | **Three.js 0.183 (WebGL)** | Real-time preview compositing |
+| Media processing | **FFmpeg** (bundled binary) | Decode, encode, thumbnail generation, export |
+| Computer vision | **OpenCV** (via system libs) | Background processing, frame analysis |
+| Styling | **Tailwind CSS 4** | Utility-first design system |
+| Animation | **Framer Motion 12** | UI transitions, clip drag-and-drop feedback |
+| Audio | **Tone.js 15** | Web Audio playback engine |
+
+The Rust backend exposes Tauri commands for heavy work (file I/O, FFmpeg invocation, GPU enumeration, thumbnail generation, project serialisation) while keeping the React frontend fully reactive and non-blocking.
+
+## License
+
+WannaCut is open-core software released under the **GNU Affero General Public License v3 (AGPLv3)**. You are free to use, modify, and distribute the software under the terms of that license. Commercial closed-source forks are not permitted without a separate agreement. See the `LICENSE` file in the repository for the full text.
+
+---
+
+Ready to get started? Install WannaCut on your machine and create your first project.
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Download and install WannaCut on Linux or Windows.
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Create a project and export your first video in under 10 minutes.
+  </Card>
+</CardGroup>

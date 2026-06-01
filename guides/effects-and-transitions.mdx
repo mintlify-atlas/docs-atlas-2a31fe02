@@ -1,0 +1,188 @@
+---
+title: "Applying Video Effects and Transitions in WannaCut"
+sidebarTitle: "Effects & Transitions"
+description: "Add video effects (Glitch RGB, Camera Shake, Blur), audio effects (Pitch, Alien), and transitions (Dissolve, Cube Flip) to clips by drag and drop."
+---
+
+WannaCut's effects system is built around a simple drag-and-drop workflow: open the **Effects** or **Transitions** tab in the left sidebar, find what you need, and drag it directly onto a clip on the timeline. Effects modify how a clip looks or sounds during playback; transitions control how one clip moves into the next. Multiple effects can be stacked on a single clip, and a visual color-coded indicator on the clip body tells you at a glance what has been applied.
+
+---
+
+## Video Effects
+
+WannaCut ships with seven built-in video effects covering cinematic texture, color distortion, and digital glitch aesthetics.
+
+<CardGroup cols={2}>
+  <Card title="Camera Shake" icon="video">
+    **ID:** `camera_shake`
+
+    Simulates handheld or unstable camera motion by applying a procedural position oscillation to the clip during playback. Useful for adding tension or a documentary feel to a scene.
+  </Card>
+  <Card title="Chromatic Aberration" icon="eye">
+    **ID:** `chromatic_aberration`
+
+    Splits the RGB color channels laterally, producing the colored fringing characteristic of cheap or damaged lenses. Great for cyberpunk, lo-fi, or retro aesthetics.
+  </Card>
+  <Card title="Film Grain" icon="sparkles">
+    **ID:** `film_grain`
+
+    Overlays an animated analog film grain pattern on the clip, softening the digital sharpness and adding organic texture reminiscent of 35 mm film stock.
+  </Card>
+  <Card title="Film Grain and Dust" icon="sparkles">
+    **ID:** `film_grain_dust`
+
+    Extends Film Grain with randomly distributed dust particles and hair-scratch artifacts, replicating the look of archival or heavily worn film footage.
+  </Card>
+  <Card title="Blur" icon="wand-magic-sparkles">
+    **ID:** `blur`
+
+    Applies a Gaussian blur to the entire clip frame. Can be used to simulate depth of field, create focus transitions, or soften background footage.
+  </Card>
+  <Card title="Glitch Flash" icon="bolt">
+    **ID:** `glitch_flash`
+
+    Produces sharp, frame-duration white or color flashes interspersed with digital corruption artifacts — typical of the "signal loss" or "data corrupt" glitch aesthetic.
+  </Card>
+  <Card title="Glitch RGB" icon="bolt">
+    **ID:** `glitch_rgb`
+
+    Combines RGB channel displacement with random horizontal tearing and scanline corruption, creating a more sustained and complex glitch look than Glitch Flash.
+  </Card>
+</CardGroup>
+
+---
+
+## Audio Effects
+
+WannaCut includes three audio effects that alter the character and pitch of the clip's audio track.
+
+<CardGroup cols={3}>
+  <Card title="Microphone" icon="microphone">
+    **ID:** `microphone`
+
+    Applies a telephone or microphone simulation filter — band-limiting the frequency response and adding subtle room noise — to make dialogue or narration sound like it was recorded through a phone or intercom.
+  </Card>
+  <Card title="Alien" icon="waveform">
+    **ID:** `alien`
+
+    Transforms the voice with heavy pitch modulation and harmonic shifting to produce an otherworldly, sci-fi alien vocal timbre.
+  </Card>
+  <Card title="Pitch" icon="arrow-up-arrow-down">
+    **ID:** `pitch`
+
+    Shifts the fundamental pitch of all audio in the clip up or down without changing its playback speed. Useful for correcting slightly off-key music or creating stylized vocal effects.
+  </Card>
+</CardGroup>
+
+<Note>
+Audio effects can only be dropped onto **audio or video clips** that carry an audio channel. Dropping a **video effect** onto a pure audio clip — or an **audio effect** onto a video-only clip — is rejected and WannaCut will display an error notification. Always check the track type before dragging.
+</Note>
+
+---
+
+## How to Apply Effects
+
+<Steps>
+  <Step title="Open the Effects tab">
+    Click the **Effects** icon (sparkle/star symbol) in the left sidebar icon strip. The panel switches to show two sections: **Video Effects** and **Audio Effects**, each listing all available effect cards.
+  </Step>
+  <Step title="Find the effect you want">
+    Browse the list or type in the search box at the top of the panel to filter by name. Each card shows the effect's display label and a preview icon.
+  </Step>
+  <Step title="Drag the effect onto a clip">
+    Click and hold the effect card, then drag it over a clip on the timeline. The clip will highlight to indicate it is a valid drop target. Release the mouse to apply.
+
+    Internally, WannaCut serializes the effect as:
+    ```typescript
+    {
+      type: 'effect',
+      effectId: 'glitch_rgb',   // e.g.
+      category: 'video'         // or 'audio'
+    }
+    ```
+    This data is stored in the clip's `effects` array.
+  </Step>
+  <Step title="Confirm the effect bar">
+    After a successful drop, a **colored bar** appears at the bottom of the clip body (see [Visual Indicators](#visual-indicators) below), confirming the effect is active.
+  </Step>
+  <Step title="Remove an effect">
+    Select the clip on the timeline, then open the **Properties panel** on the right side of the workspace. Under the **Effects** section, locate the effect you want to remove and click the **✕** button next to it.
+  </Step>
+</Steps>
+
+---
+
+## Transitions
+
+Transitions control how the editor blends between the end of one clip and the beginning of the next. WannaCut includes five transitions covering both smooth editorial cuts and dramatic stylized effects.
+
+<CardGroup cols={2}>
+  <Card title="Smooth Push" icon="arrow-right">
+    **ID:** `smooth_push`
+
+    A directional push transition where the incoming clip slides in from one side while the outgoing clip exits from the opposite side. Clean and professional for fast-paced edits.
+  </Card>
+  <Card title="RGB Split Glitch" icon="bolt">
+    **ID:** `rgb_split_glitch`
+
+    A glitchy channel-split transition that briefly separates the RGB channels and introduces digital corruption artifacts at the cut point. Pairs well with the Glitch RGB effect.
+  </Card>
+  <Card title="Cube Flip" icon="cube">
+    **ID:** `cube_flip`
+
+    Renders a 3D cube rotation that carries both the outgoing and incoming clips on adjacent faces. Gives the impression of physically flipping to a new scene.
+  </Card>
+  <Card title="Dissolve" icon="droplet">
+    **ID:** `dissolve`
+
+    A classic cross-dissolve that blends the opacity of the outgoing clip down while simultaneously bringing the incoming clip up. The most neutral and universally applicable transition.
+  </Card>
+  <Card title="Fade-out In" icon="sun">
+    **ID:** `fade_out_in`
+
+    Fades the outgoing clip to black, holds briefly, then fades the incoming clip in from black. Used to signal a meaningful passage of time or a scene change.
+  </Card>
+</CardGroup>
+
+---
+
+## How to Apply Transitions
+
+<Steps>
+  <Step title="Open the Transitions tab">
+    Click the **Transitions** icon (layers/stack symbol) in the left sidebar icon strip. All available transitions are listed as draggable cards.
+  </Step>
+  <Step title="Drag a transition onto a clip">
+    Click and hold the transition card, then drag it onto the target clip on the timeline. WannaCut serializes the drop as:
+    ```typescript
+    {
+      type: 'transition',
+      transitionId: 'dissolve',  // e.g.
+      duration: 0.5              // default duration in seconds
+    }
+    ```
+    The data is stored in the clip's `transitions` array.
+  </Step>
+  <Step title="Confirm the transition indicator">
+    A **blue bar** appears on the **left edge** of the clip, indicating an entry transition is set. The default duration is **0.5 seconds**.
+  </Step>
+  <Step title="Adjust transition duration">
+    Select the clip and open the **Properties panel**. Under the **Transitions** section, use the duration input to change the length of the transition from its default 0.5-second value.
+  </Step>
+</Steps>
+
+---
+
+## Visual Indicators
+
+WannaCut uses a color-coded bar system on clip bodies so you can tell at a glance what is applied without opening the Properties panel:
+
+| Indicator | Meaning |
+|-----------|---------|
+| **Fuchsia bar** at the bottom of the clip | One or more **audio effects** are applied |
+| **Purple bar** at the bottom of the clip | One or more **video effects** are applied |
+| **Blue bar** on the left edge of the clip | A **transition** is applied to the clip's entry point |
+
+<Note>
+Effects stack — you can apply multiple effects to a single clip and each one is represented as an additional bar segment at the bottom of the clip body. The bars are rendered in application order, left to right. Removing an effect from the Properties panel removes its corresponding bar segment.
+</Note>

@@ -1,0 +1,128 @@
+{
+  "projectType": "saas",
+  "projectName": "WannaCut",
+  "projectDescription": "WannaCut is a free, open-source desktop video editor for Linux and Windows built with Tauri (Rust) and React, offering a professional multi-track timeline experience as a CapCut alternative.",
+  "theme": "willow",
+  "primaryColor": "#a253c1",
+  "lightColor": "#7fbcd4",
+  "darkColor": "#2a2e44",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/project-manager",
+              "concepts/timeline",
+              "concepts/clips-and-tracks"
+            ]
+          },
+          {
+            "group": "Editing Guide",
+            "pages": [
+              "guides/importing-media",
+              "guides/trimming-and-splitting",
+              "guides/effects-and-transitions",
+              "guides/keyframes",
+              "guides/text-and-fonts",
+              "guides/exporting"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/project-settings",
+              "configuration/workspace",
+              "configuration/keyboard-shortcuts"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "Technical Reference",
+            "pages": [
+              "reference/architecture",
+              "reference/tauri-commands",
+              "reference/render-engine",
+              "reference/roadmap"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Multi-track timeline with audio, video, image, effects, and text tracks",
+    "Professional playback engine using requestAnimationFrame with sub-second timecode precision",
+    "100-step infinite undo/redo history system",
+    "Keyframable volume, opacity, speed, zoom, position, and 3D rotation",
+    "Fade in/out for video and audio by dragging clip corners",
+    "Split tool with smart selection (split-left / split-right)",
+    "Magnetic snapping for perfect clip alignment",
+    "Audio waveform visualization on audio tracks",
+    "Video and audio effects (Glitch RGB, Camera Shake, Blur, Alien, Pitch, etc.)",
+    "Transitions library (Smooth Push, RGB Split Glitch, Cube Flip, Dissolve, Fade)",
+    "Sub-clip creation via source monitor with In/Out point markers",
+    "YouTube/URL media download via yt-dlp integration",
+    "Web Media Linker for streaming public cloud video links",
+    "Text clips with custom fonts downloaded from WannaCut cloud",
+    "Export engine using Three.js offscreen renderer + FFmpeg (Rust/Tauri)",
+    "Project manager with workspace-based file system and auto-save",
+    "Native drag & drop from OS file manager",
+    "Resizable UI panels (sidebar, source monitor, timeline height)"
+  ],
+  "publicApiSurface": [
+    "Tauri command: list_projects",
+    "Tauri command: create_project_setup",
+    "Tauri command: load_latest_project",
+    "Tauri command: save_project_data",
+    "Tauri command: load_project_config",
+    "Tauri command: save_project_config",
+    "Tauri command: import_asset",
+    "Tauri command: list_assets",
+    "Tauri command: get_duration",
+    "Tauri command: get_video_frame",
+    "Tauri command: get_asset_dimensions",
+    "Tauri command: extract_audio",
+    "Tauri command: generate_thumbnail",
+    "Tauri command: copy_file",
+    "Tauri command: rename_file",
+    "Tauri command: delete_file",
+    "Tauri command: delete_project",
+    "Tauri command: download_youtube_video",
+    "Tauri command: save_export_frame",
+    "Tauri command: assemble_exported_video",
+    "Tauri command: cancel_export",
+    "Tauri command: list_fonts",
+    "Tauri command: fetch_cloud_fonts",
+    "Tauri command: download_font_file",
+    "Tauri command: read_settings_file",
+    "Tauri command: list_project_files",
+    "Tauri command: read_specific_file",
+    "renderBridge: exportVideo(opts: ExportOptions)",
+    "renderBridge: getDrawFrameFunction()",
+    "App export: Clip interface",
+    "App export: compositionToMediaTime(compositionTime, speedKfs)",
+    "App export: mediaToCompositionTime(mediaTime, speedKfs)",
+    "App export: remapKeyframesToSpeed(keyframes, speedKfs)",
+    "App export: convertZoom(input)",
+    "App export: reverterZoom(zoom)",
+    "App export: convertDB(kfValue)",
+    "App export: reverterVolume(db)",
+    "App export: converterSpeed(value)",
+    "App export: reverterSpeed(realSpeed)"
+  ]
+}

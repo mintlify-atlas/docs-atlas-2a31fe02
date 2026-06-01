@@ -1,20 +1,63 @@
 ---
-title: "Introduction"
-description: "Welcome to your project"
+title: "WannaCut: Free Open-Source Video Editor for Linux & Windows"
+sidebarTitle: "Home"
+description: "WannaCut is a professional multi-track video editor built with Tauri and React. A free, open-source CapCut alternative that runs natively on Linux and Windows."
 ---
 
-Write a short description of your product here. What it does, who it's for, and what they can accomplish with it.
+WannaCut is a high-performance desktop video editor built for modern creators. Combining the safety and speed of **Rust (Tauri)** with the flexibility of **React**, it delivers a professional-grade timeline editing experience — completely free and open-source. Whether you're cutting YouTube content, editing short-form videos, or producing multi-track compositions, WannaCut gives you the tools without the subscription.
 
-<Tip>
-  Ready to make this your own? Start by editing this page. Update your `docs.json` file to customize your site. Then fill out the [Quickstart](/quickstart) page.
-</Tip>
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Download WannaCut for Linux or Windows and get your workspace configured in minutes.
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Create your first project, import media, and export a finished video step by step.
+  </Card>
+  <Card title="Editing Guide" icon="film" href="/guides/importing-media">
+    Learn trimming, keyframes, effects, transitions, text overlays, and exporting.
+  </Card>
+  <Card title="Technical Reference" icon="code" href="/reference/architecture">
+    Explore the Tauri command surface, render engine, and project architecture.
+  </Card>
+</CardGroup>
 
-<Card title="Quickstart" icon="rocket" href="/quickstart">
-  This card links to the quickstart page in your project.
-</Card>
-<Card title="Components" icon="puzzle-piece" href="https://mintlify.com/docs/components">
-  Add cards, callouts, steps, tabs, and more to design and structure your pages.
-</Card>
-<Card title="Settings" icon="gear" href="https://mintlify.com/docs/organize/settings">
-  Set your site name, branding, and navigation in the `docs.json` file.
-</Card>
+## What You Can Do With WannaCut
+
+<CardGroup cols={3}>
+  <Card title="Multi-Track Timeline" icon="layer-group">
+    Video, audio, image, text, and effects tracks — all on an infinitely scrollable timeline with resizable panels.
+  </Card>
+  <Card title="Keyframe Animation" icon="diamond">
+    Animate volume, opacity, speed, zoom, position, and 3D rotation with a built-in keyframe curve editor.
+  </Card>
+  <Card title="Effects & Transitions" icon="sparkles">
+    Apply video effects (Glitch RGB, Camera Shake, Blur) and transitions (Dissolve, Cube Flip, Smooth Push) by drag and drop.
+  </Card>
+  <Card title="YouTube Downloader" icon="youtube">
+    Paste a YouTube URL and import the video directly into your project via the built-in yt-dlp integration.
+  </Card>
+  <Card title="Smart Export Engine" icon="video">
+    Three-phase export: Three.js frame rendering → OfflineAudioContext audio mixing → FFmpeg final assembly.
+  </Card>
+  <Card title="100-Step Undo History" icon="clock-rotate-left">
+    Every action is captured in a 100-step undo/redo stack so your creative process is always protected.
+  </Card>
+</CardGroup>
+
+## Get Started in 3 Steps
+
+<Steps>
+  <Step title="Download WannaCut">
+    Visit [wannacut.app](https://wannacut.app) to grab the latest installer for Linux (`.deb`, AppImage) or Windows (`.exe`).
+  </Step>
+  <Step title="Set Your Workspace">
+    On first launch, WannaCut asks you to choose a workspace folder — this is where all your projects and assets will be stored.
+  </Step>
+  <Step title="Create a Project & Edit">
+    Click **New Project**, set your resolution and FPS, import your media, and start cutting on the timeline.
+  </Step>
+</Steps>
+
+<Note>
+  WannaCut is currently in **Beta**. The core editing experience is stable and production-ready, but some advanced features (masks, advanced transitions) are still on the roadmap. See the [Roadmap](/reference/roadmap) for upcoming additions.
+</Note>

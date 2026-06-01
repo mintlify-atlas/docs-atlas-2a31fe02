@@ -1,0 +1,68 @@
+---
+title: "WannaCut Project Settings: Resolution, FPS, and Audio"
+sidebarTitle: "Project Settings"
+description: "Configure your WannaCut project's name, resolution, frame rate, background color, and audio sample rate in the Project Settings modal."
+---
+
+Every WannaCut project carries its own independent settings for canvas dimensions, frame rate, background color, and audio sample rate. You can reach the Project Settings modal at any time by clicking the **Settings icon** (⚙) in the editor header, or by opening the gear icon in the Project Manager before loading a project. Changes take effect immediately upon clicking **Apply Changes**.
+
+## Settings Modal Tabs
+
+The Settings modal is organized into three sidebar tabs, each represented by a small icon on the left rail:
+
+- **Project** — per-project settings such as resolution, FPS, and audio sample rate. This tab is only available when a project is open.
+- **System** (WannaCut) — global application settings including workspace folder, GPU selection, and the settings folder path. Available at all times.
+- **History** — a log of auto-saved project snapshots you can restore. Covered in depth on the [Project Manager](/concepts/project-manager) concept page.
+
+## Project Settings Fields
+
+<ParamField path="name" type="string" required>
+  The human-readable name for your project. This label appears in the Project Manager list and is also used as the default filename suggestion when exporting video. Rename it at any time without affecting saved files.
+</ParamField>
+
+<ParamField path="width" type="number">
+  Canvas width in pixels. Determines the horizontal resolution of the preview renderer and the exported video. Defaults to `1920`. You can type a custom value or select one of the built-in presets below.
+</ParamField>
+
+<ParamField path="height" type="number">
+  Canvas height in pixels. Determines the vertical resolution of the preview renderer and the exported video. Defaults to `1080`. Pair with `width` for the correct aspect ratio.
+</ParamField>
+
+<ParamField path="fps" type="number">
+  Playback and export frame rate. WannaCut supports `23.976`, `24`, `30`, and `60` fps. The default is `24`. This value controls both the preview renderer tick rate and the FFmpeg export parameters.
+</ParamField>
+
+<ParamField path="backgroundColor" type="string">
+  Hex color code for the canvas background, visible wherever no clip covers the frame. Defaults to `#000000` (black). Any valid six-digit hex value is accepted (e.g. `#1a1a2e`).
+</ParamField>
+
+<ParamField path="sampleRate" type="number">
+  Audio sample rate in Hz for the exported audio mix. WannaCut supports `44100 Hz` and `48000 Hz`. The default is `48000 Hz`, which is the broadcast standard used by most cameras, streaming platforms, and DAWs.
+</ParamField>
+
+## Preset Resolutions
+
+WannaCut ships with four one-click format presets that set both `width` and `height` simultaneously. Click a preset button in the **Format Presets** section to apply it, then fine-tune the values manually if needed.
+
+<CardGroup cols={2}>
+  <Card title="1080p Full HD" icon="monitor">
+    **1920 × 1080** — 16:9 landscape. The universal standard for YouTube, streaming, and broadcast. Best starting point for most projects.
+  </Card>
+  <Card title="TikTok / Shorts" icon="mobile">
+    **1080 × 1920** — 9:16 portrait. Optimized for TikTok, Instagram Reels, and YouTube Shorts. Fills a phone screen edge to edge.
+  </Card>
+  <Card title="4K Ultra HD" icon="sparkles">
+    **3840 × 2160** — 16:9 at four times 1080p pixel density. Use for high-quality masters or when distributing on 4K-capable platforms. Requires more GPU memory during preview.
+  </Card>
+  <Card title="Instagram Square" icon="square">
+    **1080 × 1080** — 1:1 square format. Ideal for Instagram feed posts, Facebook, and any context where equal width and height is required.
+  </Card>
+</CardGroup>
+
+<Note>
+  Changing the canvas resolution after you have already placed clips on the timeline is fully supported — the Three.js renderer and preview canvas resize automatically. However, clips that reference absolute pixel positions (such as text overlays or manually repositioned video clips) may appear off-center after a resolution switch. Review each clip's position properties in the **Properties** panel after making the change.
+</Note>
+
+<Tip>
+  Choose your target FPS before you begin a long edit session. The FPS value is baked into keyframe timing calculations — switching from 24 fps to 30 fps mid-project will cause all existing keyframes to play back at a different effective speed relative to the clock. Lock it in early to avoid having to re-time animated properties.
+</Tip>
